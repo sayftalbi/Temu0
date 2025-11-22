@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEMU منصة </title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary: #FF8C42;
+      --primary-dark: #FF6B1A;
+      --milk: #FFF8F3;
+      --text: #2C2C2C;
+      --muted: #6B6B6B;
+      --light-bg: #FFFFFF;
+      --shadow: rgba(255, 140, 66, 0.15);
+      --border: #E8E8E8;
+    }
+    
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--milk);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+    
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 24px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: 1px;
+    }
+    
+    .brand .logo {
+      background: white;
+      color: var(--primary);
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    
+    .nav-link {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 10px 20px;
+      border-radius: 10px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+    
+    .cart {
+      font-size: 28px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    
+    .cart:hover {
+      transform: scale(1.1);
+    }
+    
+    /* Container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* Intro Section */
+    .intro {
+      padding: 80px 20px;
+      text-align: center;
+      background: linear-gradient(180deg, var(--milk) 0%, white 100%);
+    }
+    
+    .intro h2 {
+      color: var(--primary);
+      font-size: 38px;
+      font-weight: 800;
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+    
+    .intro p {
+      color: var(--muted);
+      font-size: 18px;
+      margin-bottom: 20px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      font-weight: 400;
+    }
+    
+    .notice {
+      background: linear-gradient(135deg, #FFF4EC 0%, #FFE8D6 100%);
+      border: 2px solid #FFD8B8;
+      padding: 20px 24px;
+      border-radius: 16px;
+      color: #7A3F00;
+      font-size: 15px;
+      margin-top: 30px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 4px 12px rgba(200, 81, 0, 0.08);
+    }
+    
+    /* Pricing Section */
+    .pricing {
+      padding: 60px 20px;
+      background: white;
+    }
+    
+    .pricing h2 {
+      text-align: center;
+      color: var(--primary);
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 50px;
+    }
+    
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px var(--shadow);
+      padding: 16px 14px;
+      text-align: center;
+      transition: all 0.4s ease;
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 200px;
+    }
+    
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 14px 35px rgba(255, 140, 66, 0.25);
+      border-color: var(--primary);
+    }
+    
+    .card:hover::before {
+      opacity: 1;
+    }
+    
+    .icon {
+      font-size: 28px;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 2px 4px var(--shadow));
+    }
+    
+    .card h3 {
+      color: var(--text);
+      margin-bottom: 6px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    
+    .price {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 4px 0;
+    }
+    
+    .return {
+      font-size: 13px;
+      color: #10B981;
+      margin: 4px 0 8px;
+      font-weight: 600;
+    }
+    
+    .desc {
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 10px;
+      line-height: 1.3;
+      flex-grow: 1;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 8px 18px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.3s;
+      box-shadow: 0 3px 12px var(--shadow);
+    }
+    
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 140, 66, 0.35);
+    }
+    
+    /* Top Investors Section */
+    .investors {
+      padding: 80px 20px;
+      background: var(--milk);
+    }
+    
+    .investors h2 {
+      text-align: center;
+      color: var(--primary);
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+    
+    .investors-subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 18px;
+      margin-bottom: 50px;
+    }
+    
+    .investors-list {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 8px 30px var(--shadow);
+    }
+    
+    .investor-item {
+      display: grid;
+      grid-template-columns: 60px 1fr auto;
+      align-items: center;
+      gap: 20px;
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+    
+    .investor-item:last-child {
+      border-bottom: none;
+    }
+    
+    .investor-item:hover {
+      background: #FFF9F5;
+      border-radius: 12px;
+    }
+    
+    .rank {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 22px;
+      color: white;
+    }
+    
+    .rank-1 { background: linear-gradient(135deg, #FFD700, #FFA500); }
+    .rank-2 { background: linear-gradient(135deg, #C0C0C0, #A8A8A8); }
+    .rank-3 { background: linear-gradient(135deg, #CD7F32, #A0522D); }
+    .rank-other { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
+    
+    .investor-info h4 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    
+    .investor-info p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    
+    .investment-amount {
+      text-align: left;
+    }
+    
+    .amount {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+    }
+    
+    .package {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    
+    /* Partners Section */
+    .partners {
+      background: white;
+      padding: 80px 20px;
+    }
+    
+    .partners h2 {
+      text-align: center;
+      color: var(--primary);
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 50px;
+    }
+    
+    .companies {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .company {
+      background: var(--milk);
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+      transition: transform 0.3s;
+    }
+    
+    .company:hover {
+      transform: translateY(-8px);
+    }
+    
+    .company h3 {
+      margin: 16px 0;
+      font-size: 38px;
+      font-weight: 800;
+    }
+    
+    .google { color: #4285F4; }
+    .microsoft { color: #F25022; }
+    
+    .company p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    
+    /* Footer */
+    footer {
+      background: #1A1A1A;
+      color: #999;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 14px;
+    }
+    
+    footer p {
+      margin: 8px 0;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .intro h2 { font-size: 28px; }
+      .pricing h2, .investors h2, .partners h2 { font-size: 28px; }
+      .investor-item { grid-template-columns: 50px 1fr; }
+      .investment-amount { grid-column: 2; margin-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <div class="logo">T</div>
+      TEMU
+    </div>
+    <a class="nav-link" onclick="document.getElementById('investors-section').scrollIntoView({behavior: 'smooth'})">
+      🏆 أفضل المستثمرين
+    </a>
+    <div class="cart">🛒</div>
+  </header>
+
+  <!-- Intro -->
+  <section class="intro">
+    <div class="container">
+      <h2>كيف يتم الاستثمار في TEMU؟</h2>
+      <p>يقوم المستثمر باختيار الباقة التي تناسبه، ثم دفع المبلغ المحدد. بعد ذلك يتم تشغيل نموذج باقة يوضح كيف يمكن أن ينمو هذا المبلغ ليحقق عوائد أكبر.</p>
+      <p>كل باقة مصممة لتُظهر العلاقة بين حجم الاستثمار والعائد المتوقع.</p>
+      <div class="notice">
+        ⚠️ هذه المال الذي ستستثمره سيُستخدم في تداول الأسهم والعملات الرقمية والعقود المالية التي تخص شركة TEMU.
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing">
+    <div class="container">
+      <h2>الباقات الاستثمارية</h2>
+      <div class="pricing-grid">
+        <div class="card">
+          <div>
+            <div class="icon">🌱</div>
+            <h3>المبتدئ</h3>
+            <div class="price">300 درهم</div>
+            <div class="return">↑ 1500 درهم</div>
+            <p class="desc">بداية ممتازة</p>
+          </div>
+          <a href="https://wa.me/18257507421?text=مرحباً، أريد الاشتراك في باقة المبتدئ - 300 درهم" class="btn" target="_blank">ابدأ الآن</a>
+        </div>
+        
+        <div class="card">
+          <div>
+            <div class="icon">⚡</div>
+            <h3>النشط</h3>
+            <div class="price">500 درهم</div>
+            <div class="return">↑ 2500 درهم</div>
+            <p class="desc">نمو أسرع</p>
+          </div>
+          <a href="https://wa.me/18257507421?text=مرحباً، أريد الاشتراك في باقة النشط - 500 درهم" class="btn" target="_blank">ابدأ الآن</a>
+        </div>
+        
+        <div class="card">
+          <div>
+            <div class="icon">🔥</div>
+            <h3>المتقدم</h3>
+            <div class="price">800 درهم</div>
+            <div class="return">↑ 4000 درهم</div>
+            <p class="desc">خيارات متطورة</p>
+          </div>
+          <a href="https://wa.me/18257507421?text=مرحباً، أريد الاشتراك في باقة المتقدم - 800 درهم" class="btn" target="_blank">ابدأ الآن</a>
+        </div>
+        
+        <div class="card">
+          <div>
+            <div class="icon">⭐</div>
+            <h3>الاحترافي</h3>
+            <div class="price">1000 درهم</div>
+            <div class="return">↑ 5000 درهم</div>
+            <p class="desc">للجادين</p>
+          </div>
+          <a href="https://wa.me/18257507421?text=مرحباً، أريد الاشتراك في باقة الاحترافي - 1000 درهم" class="btn" target="_blank">ابدأ الآن</a>
+        </div>
+        
+        <div class="card">
+          <div>
+            <div class="icon">💎</div>
+            <h3>الماسي</h3>
+            <div class="price">1500 درهم</div>
+            <div class="return">↑ 7500 درهم</div>
+            <p class="desc">أعلى عائد</p>
+          </div>
+          <a href="https://wa.me/18257507421?text=مرحباً، أريد الاشتراك في باقة الماسي - 1500 درهم" class="btn" target="_blank">ابدأ الآن</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top Investors -->
+  <section class="investors" id="investors-section">
+    <div class="container">
+      <h2>أكثر المستثمرين نشاطاً هذا الشهر</h2>
+      <p class="investors-subtitle">قائمة بأعلى 10 مستثمرين حسب إجمالي الاستثمارات</p>
+      
+      <div class="investors-list">
+        <div class="investor-item">
+          <div class="rank rank-1">1</div>
+          <div class="investor-info">
+            <h4>فاطمة الزهراء</h4>
+            <p>المستثمر الأول • الدار البيضاء</p>
+          </div>
+          <div class="investment-amount">
+            <span class="amount">7,500 درهم</span>
+            <div class="package">5 × الباقة الخامسة</div>
+          </div>
+        </div>
+        
+        <div class="investor-item">
+          <div class="rank rank-2">2</div>
+          <div class="investor-info">
+            <h4>محمد العلوي</h4>
+            <p>مستثمر نشط • الرباط</p>
+          </div>
+          <div class="investment-amount">
+            <span class="amount">6,000 درهم</span>
+            <div class="package">4 × الباقة الخامسة</div>
+          </div>
+        </div>
+        
+        <div class="investor-item">
+          <div class="rank rank-3">3</div>
+          <div class="investor-info">
+            <h4>خديجة المنصوري</h4>
+            <p>مستثمرة محترفة • مراكش</p>
+          </div>
+          <div class="investment-amount">
+            <span class="amount">5,000 درهم</span>
+            <div class="package">5 × الباقة الرابعة</div>
+          </div>
+        </div>
+        
+        <div class="investor-item">
+          <div class="rank rank-other">4</div>
+          <div class="investor-info">
+            <h4>يوسف الإدريسي</h4>
+            <p>مستثمر • طنجة</p>
+          </div>
+          <div class="investment-amount">
+            <span class="amount">4,500 درهم</span>
+            <div class="package">3 × الباقة الخامسة</div>
+          </div>
+        </div>
+        
+        <div class="investor-item">
+          <div class="rank rank-other">5</div>
+          <div class="investor-info">
+            <h4>أمينة بنعلي</h4>
+            <p>مستثمرة • فاس</p>
+          </div>
+          <div class="investment-amount">
+            <span class="amount">4,000 درهم</span>
+            <div class="package">5 × الباقة الثالثة</div>
+          </div>
+        </div>
+        
+        <div class="investor-item">
+          <div class="rank rank-other">6</div>
+          <div class="investor-info">
+            <h4>عمر السعيدي</h4>
+            <p>مستثمر • أگادير</p>
+          </div>
+          <div class="investment-amount">
+            <span class="amount">3,500 درهم</span>
+            <div class="package">7 × الباقة الثانية</div>
+          </div>
+        </div>
+        
+        <div class="investor-item">
+          <div class="rank rank-other">7</div>
+          <div class="investor-info">
+            <h4>سلمى الفاسي</h4>
+            <p>مستثمرة • الدار البيضاء</p>
+          </div>
+          <div class="investment-amount">
+            <span class="amount">3,200 درهم</span>
+            <div class="package">4 × الباقة الثالثة</div>
+          </div>
+        </div>
+        
+        <div class="investor-item">
+          <div class="rank rank-other">8</div>
+          <div class="investor-info">
+            <h4>حسن الشرقاوي</h4>
+            <p>مستثمر • وجدة</p>
+          </div>
+          <div class="investment-amount">
+            <span class="amount">3,000 درهم</span>
+            <div class="package">2 × الباقة الخامسة</div>
+          </div>
+        </div>
+        
+        <div class="investor-item">
+          <div class="rank rank-other">9</div>
+          <div class="investor-info">
+            <h4>نادية الحسني</h4>
+            <p>مستثمرة • مكناس</p>
+          </div>
+          <div class="investment-amount">
+            <span class="amount">2,500 درهم</span>
+            <div class="package">5 × الباقة الثانية</div>
+          </div>
+        </div>
+        
+        <div class="investor-item">
+          <div class="rank rank-other">10</div>
+          <div class="investor-info">
+            <h4>كريم المرابطي</h4>
+            <p>مستثمر • تطوان</p>
+          </div>
+          <div class="investment-amount">
+            <span class="amount">2,400 درهم</span>
+            <div class="package">8 × الباقة الأولى</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partners -->
+  <section class="partners">
+    <div class="container">
+      <h2>مدعوم من شركات عالمية</h2>
+      <div class="companies">
+        <div class="company">
+          <h3 class="google">Google</h3>
+          <p>شركة عالمية رائدة في مجال التكنولوجيا والذكاء الاصطناعي.</p>
+        </div>
+        <div class="company">
+          <h3 class="microsoft">Microsoft</h3>
+          <p>تقدم حلول مبتكرة في البرمجيات والأمن السيبراني.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 TEMU - منصة حقيقة لي لاستثمار  وربح  </p>
+    <p>هذا الموقع خاص بي شركة TEMU     خدمات  </p>
+  </footer>
+</body>
+</html>
